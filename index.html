@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Catalog — Verda Machines</title>
+    <meta name="description"
+        content="Complete product catalog of Verda Machines — Industrial biomass processing machinery including Shredders, Hammer Mills, Pellet Mills, Dryers, Conveyors & Spare Parts.">
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #06080d;
+            --bg-card: rgba(14, 22, 42, 0.85);
+            --bg-card-hover: rgba(20, 32, 60, 0.92);
+            --border-card: rgba(59, 130, 246, 0.15);
+            --border-hover: rgba(59, 130, 246, 0.35);
+            --text-primary: #e8ecf4;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent: #3b82f6;
+            --accent-glow: rgba(59, 130, 246, 0.25);
+            --green: #22c55e;
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== HEADER ===== */
+        .catalog-header {
+            background: linear-gradient(135deg, #06080d 0%, #0c1425 50%, #0f1b36 100%);
+            border-bottom: 1px solid var(--border-card);
+            padding: 40px 0 36px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .catalog-header::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            top: -250px;
+            right: -100px;
+            pointer-events: none;
+        }
+
+        .header-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .header-logo {
+            width: 72px;
+            height: 72px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 12px var(--accent-glow));
+        }
+
+        .header-text h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, #e8ecf4 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-text p {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        .header-contact {
+            text-align: right;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .header-contact strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* ===== CATALOG TITLE BAR ===== */
+        .catalog-title-bar {
+            background: linear-gradient(90deg, var(--accent) 0%, #6366f1 100%);
+            padding: 14px 30px;
+            text-align: center;
+        }
+
+        .catalog-title-bar h2 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        /* ===== CONTAINER ===== */
+        .catalog-body {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 36px 30px 60px;
+        }
+
+        /* ===== PRODUCT CARD ===== */
+        .product {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            margin-bottom: 28px;
+            overflow: hidden;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            page-break-inside: avoid;
+        }
+
+        .product:hover {
+            border-color: var(--border-hover);
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        .product-top {
+            display: flex;
+            gap: 28px;
+            padding: 28px;
+            align-items: flex-start;
+        }
+
+        .product-img-wrap {
+            flex: 0 0 240px;
+            height: 180px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .product-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .product-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .product-info h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            letter-spacing: -0.01em;
+        }
+
+        .product-number {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--accent);
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .product-desc {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            margin-bottom: 12px;
+        }
+
+        .quick-spec {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--accent);
+            background: rgba(59, 130, 246, 0.08);
+            padding: 5px 14px;
+            border-radius: 6px;
+            border: 1px solid rgba(59, 130, 246, 0.15);
+        }
+
+        .quick-spec svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--accent);
+        }
+
+        /* ===== DETAILS SECTION ===== */
+        .product-bottom {
+            padding: 0 28px 28px;
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .spec-section {
+            flex: 1.2;
+            min-width: 280px;
+        }
+
+        .highlights-section {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .section-heading {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.15);
+        }
+
+        /* ===== SPEC TABLE ===== */
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+
+        .spec-table th {
+            text-align: left;
+            padding: 8px 12px;
+            background: rgba(59, 130, 246, 0.08);
+            color: var(--text-primary);
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-card);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .spec-table td {
+            padding: 7px 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            color: var(--text-secondary);
+        }
+
+        .spec-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .spec-table tr:hover td {
+            background: rgba(59, 130, 246, 0.04);
+        }
+
+        .spec-table td:first-child {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* ===== HIGHLIGHTS ===== */
+        .highlights-list {
+            list-style: none;
+        }
+
+        .highlights-list li {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            padding: 5px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            line-height: 1.5;
+        }
+
+        .check-icon {
+            flex-shrink: 0;
+            width: 16px;
+            height: 16px;
+            color: var(--green);
+            margin-top: 2px;
+        }
+
+        /* ===== SPARE PARTS GALLERY ===== */
+        .spare-gallery {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .spare-gallery-item {
+            width: 100px;
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .spare-gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .spare-gallery-label {
+            font-size: 0.65rem;
+            text-align: center;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        /* ===== FOOTER ===== */
+        .catalog-footer {
+            background: linear-gradient(135deg, #06080d 0%, #0c1425 100%);
+            border-top: 1px solid var(--border-card);
+            padding: 30px;
+            text-align: center;
+        }
+
+        .catalog-footer p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .catalog-footer .company-name {
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .catalog-footer .tagline {
+            font-style: italic;
+            color: var(--text-secondary);
+            margin-top: 6px;
+        }
+
+        /* ===== PRINT STYLES ===== */
+        @media print {
+            body {
+                background: #fff;
+                color: #1a1a1a;
+            }
+
+            .catalog-header {
+                background: #fff;
+                border-bottom: 2px solid #3b82f6;
+            }
+
+            .catalog-header::before {
+                display: none;
+            }
+
+            .header-text h1 {
+                -webkit-text-fill-color: #1a1a1a;
+                background: none;
+            }
+
+            .catalog-title-bar {
+                background: #3b82f6;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .product {
+                background: #fff;
+                border: 1px solid #e2e8f0;
+                box-shadow: none;
+                break-inside: avoid;
+            }
+
+            .product:hover {
+                border-color: #e2e8f0;
+                box-shadow: none;
+            }
+
+            .product-info h3 {
+                color: #1a1a1a;
+            }
+
+            .product-desc,
+            .spec-table td,
+            .highlights-list li {
+                color: #4a5568;
+            }
+
+            .spec-table th {
+                background: #f0f4ff;
+                color: #1a1a1a;
+            }
+
+            .spec-table td:first-child {
+                color: #1a1a1a;
+            }
+
+            .catalog-footer {
+                background: #fff;
+                border-top: 2px solid #e2e8f0;
+            }
+
+            .catalog-footer p,
+            .catalog-footer .company-name {
+                color: #1a1a1a;
+            }
+
+            .header-contact,
+            .header-contact strong {
+                color: #1a1a1a;
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 700px) {
+            .header-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .header-brand {
+                flex-direction: column;
+            }
+
+            .header-contact {
+                text-align: center;
+            }
+
+            .product-top {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .product-img-wrap {
+                flex: none;
+                width: 100%;
+                max-width: 320px;
+                height: 200px;
+            }
+
+            .product-bottom {
+                flex-direction: column;
+            }
+
+            .quick-spec {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="catalog-header">
+        <div class="header-inner">
+            <div class="header-brand">
+                <img src="assets/logo.png" alt="Verda Machines Logo" class="header-logo">
+                <div class="header-text">
+                    <h1>Verda Machines</h1>
+                    <p>Industrial Biomass Processing Machinery</p>
+                </div>
+            </div>
+            <div class="header-contact">
+                <strong>Verda Machines Private Limited</strong><br>
+                Mansa, Punjab, India — 151505<br>
+                📞 +91 9800001207 | +91 9800001208 | +91 9800001209<br>
+                ✉ verdamachines@gmail.com
+            </div>
+        </div>
+    </header>
+
+    <div class="catalog-title-bar">
+        <h2>Product Catalog 2026</h2>
+    </div>
+
+    <!-- ===== CATALOG BODY ===== -->
+    <div class="catalog-body">
+
+        <!-- ───── 1. DUAL ROLLER SHAFT SHREDDER ───── -->
+        <div class="product">
+            <div class="product-top">
+                <div class="product-img-wrap">
+                    <img src="assets/product-shredder-2.jpg" alt="Dual Roller Shaft Shredder">
+                </div>
+                <div class="product-info">
+                    <span class="product-number">Product 01</span>
+                    <h3>Dual Roller Shaft Shredder</h3>
+                    <p class="product-desc">Heavy-duty twin-shaft machine for consistent size reduction of biomass,
+                        industrial and agro waste materials with hardened cutting blades.</p>
+                    <div class="quick-spec">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                        </svg>
+                        120–240 HP · 3–12 t/h
+                    </div>
+                </div>
+            </div>
+            <div class="product-bottom">
+                <div class="spec-section">
+                    <div class="section-heading">Specifications</div>
+                    <table class="spec-table">
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>120 HP</th>
+                                <th>150 HP</th>
+                                <th>200 HP</th>
+                                <th>240 HP</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Throughput</td>
+                                <td>3–4 t/h</td>
+                                <td>4–5 t/h</td>
+                                <td>7–8.5 t/h</td>
+                                <td>10–12 t/h</td>
+                            </tr>
+                            <tr>
+                                <td>Output size</td>
+                                <td>25–45 mm</td>
+                                <td>25–45 mm</td>
+                                <td>25–45 mm</td>
+                                <td>25–40 mm</td>
+                            </tr>
+                            <tr>
+                                <td>Input</td>
+                                <td colspan="4">Logs, branches, agricultural biomass</td>
+                            </tr>
+                            <tr>
+                                <td>Drive</td>
+                                <td colspan="4">Heavy-duty gearbox + high-torque motor</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="highlights-section">
+                    <div class="section-heading">Highlights</div>
+                    <ul class="highlights-list">
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Hardened, replaceable cutters for long wear life</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Fully advanced programmable control panel</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Safety interlocks, emergency stop, overload protection</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Low maintenance with accessible inspection doors</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ───── 2. ROUNDBALE SHREDDER ───── -->
+        <div class="product">
+            <div class="product-top">
+                <div class="product-img-wrap">
+                    <img src="assets/product-roundbale-shredder.jpg" alt="Roundbale Shredder">
+                </div>
+                <div class="product-info">
+                    <span class="product-number">Product 02</span>
+                    <h3>Roundbale Shredder</h3>
+                    <p class="product-desc">Industrial round-bale shredders engineered for primary size reduction
+                        of agricultural waste and whole round bales. Built with high-torque gear systems
+                        and durable cutting assemblies for continuous, low-maintenance performance.</p>
+                    <div class="quick-spec">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                        </svg>
+                        Twin 90+90 kW Motors · 8–12 TPH · 70–110 mm Output
+                    </div>
+                </div>
+            </div>
+            <div class="product-bottom">
+                <div class="spec-section">
+                    <div class="section-heading">Technical Specifications</div>
+                    <table class="spec-table">
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Specification</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Motor Power</td>
+                                <td>90+90 kW (Twin Motors)</td>
+                            </tr>
+                            <tr>
+                                <td>Capacity</td>
+                                <td>8–12 Tonnes/Hour</td>
+                            </tr>
+                            <tr>
+                                <td>Output Size</td>
+                                <td>70–110 mm</td>
+                            </tr>
+                            <tr>
+                                <td>Drive System</td>
+                                <td>High-Torque Gear</td>
+                            </tr>
+                            <tr>
+                                <td>Feed Type</td>
+                                <td>Direct Round Bale</td>
+                            </tr>
+                            <tr>
+                                <td>Application</td>
+                                <td>Agricultural Waste</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="highlights-section">
+                    <div class="section-heading">Highlights</div>
+                    <ul class="highlights-list">
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Direct feeding of whole round bales</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Uniform 70–110 mm output size</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Durable cutting assemblies — long service life</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Low maintenance — continuous operation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ───── 3. HAMMER MILLS ───── -->
+        <div class="product">
+            <div class="product-top">
+                <div class="product-img-wrap">
+                    <img src="assets/product-hammermill.png" alt="Hammer Mill">
+                </div>
+                <div class="product-info">
+                    <span class="product-number">Product 03</span>
+                    <h3>Hammer Mills</h3>
+                    <p class="product-desc">Efficient size reduction with uniform powder production. Heavy-duty rotor,
+                        durable replaceable hammers, and quick-change screens.</p>
+                    <div class="quick-spec">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                        </svg>
+                        132–315 kW · 2–8 t/h
+                    </div>
+                </div>
+            </div>
+            <div class="product-bottom">
+                <div class="spec-section">
+                    <div class="section-heading">Specifications</div>
+                    <table class="spec-table">
+                        <thead>
+                            <tr>
+                                <th>Model</th>
+                                <th>Motor</th>
+                                <th>Capacity</th>
+                                <th>Output</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Gxp75×120</td>
+                                <td>132 kW</td>
+                                <td>2–3 t/h</td>
+                                <td>Fine powder</td>
+                            </tr>
+                            <tr>
+                                <td>Gxp75×120</td>
+                                <td>160 kW</td>
+                                <td>3–4 t/h</td>
+                                <td>Fine powder</td>
+                            </tr>
+                            <tr>
+                                <td>Gxp75×150</td>
+                                <td>200 kW</td>
+                                <td>4–5 t/h</td>
+                                <td>Fine powder</td>
+                            </tr>
+                            <tr>
+                                <td>Gxp75×150</td>
+                                <td>315 kW</td>
+                                <td>6–8 t/h</td>
+                                <td>Fine powder</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="highlights-section">
+                    <div class="section-heading">Highlights</div>
+                    <ul class="highlights-list">
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Bi-directional operation with dual-sided access</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Adjustable screens for target particle size</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Heavy-duty bearings for continuous operation</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Emergency stop & overload protection</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ───── 4. AIR POLLUTION CONTROL (PULSE JET) ───── -->
+        <div class="product">
+            <div class="product-top">
+                <div class="product-img-wrap">
+                    <img src="assets/product-pulsejet.jpg" alt="Pulse Jet System">
+                </div>
+                <div class="product-info">
+                    <span class="product-number">Product 04</span>
+                    <h3>Air Pollution Control (Pulse Jet)</h3>
+                    <p class="product-desc">Pulse Jet Dust Collection System for hammer mills, dryers and pellet lines.
+                        Automatic air pulses clean filter bags for continuous operation.</p>
+                    <div class="quick-spec">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                        </svg>
+                        Fully Automated · Continuous Operation
+                    </div>
+                </div>
+            </div>
+            <div class="product-bottom">
+                <div class="highlights-section" style="flex:1;">
+                    <div class="section-heading">Highlights</div>
+                    <ul class="highlights-list">
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>High efficiency dust collection</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Automatic pulse-jet bag cleaning</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Fully Automated Control System</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Easy bag replacement & maintenance</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Improves plant cleanliness and safety</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ───── 5. RINGDIE PELLET MILL ───── -->
+        <div class="product">
+            <div class="product-top">
+                <div class="product-img-wrap">
+                    <img src="assets/product-pelletmill.jpg" alt="Ringdie Pellet Mill">
+                </div>
+                <div class="product-info">
+                    <span class="product-number">Product 05</span>
+                    <h3>Ringdie Pellet Mill</h3>
+                    <p class="product-desc">Engineered for consistent, high-density pellet production with robust
+                        ring-die and roller assembly, heavy-duty gearbox & precision feed.</p>
+                    <div class="quick-spec">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                        </svg>
+                        160–250 kW · 2–4.5 t/h
+                    </div>
+                </div>
+            </div>
+            <div class="product-bottom">
+                <div class="spec-section">
+                    <div class="section-heading">Specifications</div>
+                    <table class="spec-table">
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>XGJ560+8B</th>
+                                <th>XGJ860+8B</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Capacity</td>
+                                <td>2–2.5 t/h</td>
+                                <td>4–4.5 t/h</td>
+                            </tr>
+                            <tr>
+                                <td>Motor power</td>
+                                <td>160 kW</td>
+                                <td>250 kW</td>
+                            </tr>
+                            <tr>
+                                <td>Pellet diameter</td>
+                                <td>6, 8, 10, 12 mm</td>
+                                <td>6, 8, 10, 12 mm</td>
+                            </tr>
+                            <tr>
+                                <td>Moisture</td>
+                                <td colspan="2">10–15% recommended</td>
+                            </tr>
+                            <tr>
+                                <td>Output shape</td>
+                                <td colspan="2">Solid cylindrical pellets</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="highlights-section">
+                    <div class="section-heading">Highlights</div>
+                    <ul class="highlights-list">
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Continuous duty industrial design</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>High-density pellet formation</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Stable power consumption profile</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Long operational lifespan</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ───── 6. ROTARY DRUM DRYER ───── -->
+        <div class="product">
+            <div class="product-top">
+                <div class="product-img-wrap">
+                    <img src="assets/rotary-dryer.jpg" alt="Rotary Drum Dryer">
+                </div>
+                <div class="product-info">
+                    <span class="product-number">Product 06</span>
+                    <h3>Rotary Drum Dryer</h3>
+                    <p class="product-desc">Rugged, continuous rotary dryer for reducing moisture in biomass, wood
+                        chips, sawdust and other materials before pelleting.</p>
+                    <div class="quick-spec">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                        </svg>
+                        Continuous Operation · Auto Temp Control
+                    </div>
+                </div>
+            </div>
+            <div class="product-bottom">
+                <div class="highlights-section" style="flex:1;">
+                    <div class="section-heading">Highlights</div>
+                    <ul class="highlights-list">
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>High efficiency drying</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Uniform material drying</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Heavy-duty rotary drum design</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Automatic temperature control</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Strong and reliable construction</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ───── 7. AUTOMATIC FEEDER TANK ───── -->
+        <div class="product">
+            <div class="product-top">
+                <div class="product-img-wrap">
+                    <img src="assets/automatic-feeder.png" alt="Automatic Feeder Tank">
+                </div>
+                <div class="product-info">
+                    <span class="product-number">Product 07</span>
+                    <h3>Automatic Feeder Tank</h3>
+                    <p class="product-desc">Distributes material equally to multiple pellet mills from a buffer
+                        hopper or silo. Designed to optimize throughput and reduce surge loads.</p>
+                    <div class="quick-spec">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                        </svg>
+                        Automated Speed Control · Equal Distribution
+                    </div>
+                </div>
+            </div>
+            <div class="product-bottom">
+                <div class="highlights-section" style="flex:1;">
+                    <div class="section-heading">Highlights</div>
+                    <ul class="highlights-list">
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Equal material distribution</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Automatic feeding control</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Prevents overloading or underfeeding</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Heavy-duty industrial design</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ───── 8. TWIN SCREW FEEDER ───── -->
+        <div class="product">
+            <div class="product-top">
+                <div class="product-img-wrap">
+                    <img src="assets/product-twinscrew.png" alt="Twin Screw Feeder">
+                </div>
+                <div class="product-info">
+                    <span class="product-number">Product 08</span>
+                    <h3>Twin Screw Feeder</h3>
+                    <p class="product-desc">Feeds shredded biomass material automatically and evenly into hammer mills.
+                        Twin screw design ensures smooth flow without blockage.</p>
+                    <div class="quick-spec">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                        </svg>
+                        Continuous Flow · Anti-Blockage
+                    </div>
+                </div>
+            </div>
+            <div class="product-bottom">
+                <div class="highlights-section" style="flex:1;">
+                    <div class="section-heading">Highlights</div>
+                    <ul class="highlights-list">
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Positive, controlled feed into hammer mill inlets</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Twin screw design for smooth flow</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Automated control for speed adjustment</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Easy maintenance & heavy-duty construction</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ───── 9. BELT CONVEYORS ───── -->
+        <div class="product">
+            <div class="product-top">
+                <div class="product-img-wrap">
+                    <img src="assets/product-beltconveyor.jpg" alt="Belt Conveyor">
+                </div>
+                <div class="product-info">
+                    <span class="product-number">Product 09</span>
+                    <h3>Belt Conveyors</h3>
+                    <p class="product-desc">Versatile conveying for moving raw material, pre-treated biomass, chips or
+                        finished pellets between plant sections.</p>
+                    <div class="quick-spec">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                        </svg>
+                        VFD Speed Control · Multiple Belt Types
+                    </div>
+                </div>
+            </div>
+            <div class="product-bottom">
+                <div class="highlights-section" style="flex:1;">
+                    <div class="section-heading">Highlights</div>
+                    <ul class="highlights-list">
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Smooth and continuous material transfer</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Strong belt and frame construction</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>VFD speed control option</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Wide range of widths and belt types</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Easy maintenance — quick belt removal</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ───── 10. FLASH DRYER ───── -->
+        <div class="product">
+            <div class="product-top">
+                <div class="product-img-wrap">
+                    <img src="assets/product-flashdryer.jpg" alt="Flash Dryer">
+                </div>
+                <div class="product-info">
+                    <span class="product-number">Product 10</span>
+                    <h3>Flash Dryer</h3>
+                    <p class="product-desc">An industrial machine that rapidly dries biomass materials using hot air and
+                        pneumatic conveying, reducing moisture from 15–40% to produce dry material suitable for further
+                        biomass processing.</p>
+                    <div class="quick-spec">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                        </svg>
+                        Single Pass & Double Pass Models · 15–40% Moisture Handling
+                    </div>
+                </div>
+            </div>
+            <div class="product-bottom">
+                <div class="highlights-section" style="flex:1;">
+                    <div class="section-heading">Highlights</div>
+                    <ul class="highlights-list">
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Fast and continuous drying process</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Handles raw material with 15–40% moisture</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Pneumatic conveying based drying system</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Ideal for biomass processing industries</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Available in Single Pass and Double Pass models</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ───── 11. SPARE PARTS ───── -->
+        <div class="product">
+            <div class="product-top">
+                <div class="product-img-wrap" style="height:auto; flex-basis:auto;">
+                    <div class="spare-gallery">
+                        <div class="spare-gallery-item">
+                            <img src="assets/spare-coupling.jpg" alt="Coupling">
+                        </div>
+                        <div class="spare-gallery-item">
+                            <img src="assets/spare-ringdie.jpg" alt="Ring Die">
+                        </div>
+                        <div class="spare-gallery-item">
+                            <img src="assets/spare-roller.jpg" alt="Roller Assembly">
+                        </div>
+                        <div class="spare-gallery-item">
+                            <img src="assets/spare-screen.jpg" alt="Screen">
+                        </div>
+                        <div class="spare-gallery-item">
+                            <img src="assets/spare-bearing.jpg" alt="Bearing">
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-number">Spare Parts</span>
+                    <h3>Spare Parts</h3>
+                    <p class="product-desc">Complete range of genuine spare parts — couplings, ring dies, rollers,
+                        screens, and bearings for all Verda Machines equipment. Fast replacement for
+                        minimal downtime.</p>
+                    <div class="quick-spec">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                        </svg>
+                        Ready Stock · Fast Replacement · OEM Quality
+                    </div>
+                </div>
+            </div>
+            <div class="product-bottom">
+                <div class="spec-section">
+                    <div class="section-heading">Available Parts</div>
+                    <table class="spec-table">
+                        <thead>
+                            <tr>
+                                <th>Part</th>
+                                <th>Material</th>
+                                <th>For</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Couplings</td>
+                                <td>Steel + Elastomer</td>
+                                <td>All machines</td>
+                            </tr>
+                            <tr>
+                                <td>Ring Dies</td>
+                                <td>Alloy steel</td>
+                                <td>Pellet mills</td>
+                            </tr>
+                            <tr>
+                                <td>Rollers</td>
+                                <td>Hardened steel</td>
+                                <td>Pellet mills</td>
+                            </tr>
+                            <tr>
+                                <td>Screens</td>
+                                <td>Perforated steel</td>
+                                <td>Hammer mills</td>
+                            </tr>
+                            <tr>
+                                <td>Bearings</td>
+                                <td>Tapered roller</td>
+                                <td>All machines</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="highlights-section">
+                    <div class="section-heading">Highlights</div>
+                    <ul class="highlights-list">
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>OEM quality — precision manufactured</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Ready stock for fast replacement</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Compatible with all Verda Machines models</li>
+                        <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg>Extended lifespan with hardened materials</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="catalog-footer">
+        <p class="company-name">Verda Machines Private Limited</p>
+        <p>Mansa, Punjab, India — 151505</p>
+        <p>📞 +91 9800001207 &nbsp;|&nbsp; +91 9800001208 &nbsp;|&nbsp; +91 9800001209</p>
+        <p>✉ verdamachines@gmail.com</p>
+        <p class="tagline">Engineered for India's Biomass Future</p>
+        <p style="margin-top: 16px; font-size: 0.7rem;">© 2026 Verda Machines Private Limited. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>
